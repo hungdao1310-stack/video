@@ -28,22 +28,22 @@ jobs:
     timeout-minutes: 180
     steps:
       - name: Lay ma nguon
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Cai Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
       - name: Nho thu vien
         id: venv
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ~/venv
           key: venv-${{ runner.os }}-py312-${{ hashFiles('requirements.txt') }}-v1
 
       - name: Nho mo hinh giong doc
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: |
             ~/.cache/huggingface
