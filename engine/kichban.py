@@ -12,7 +12,7 @@ Kịch bản (mỗi Ô cách nhau 1 dòng trống):
     1. Miễn chứng minh | tài chính
     Một: người có TOPIK cấp bốn được miễn chứng minh tài chính khi xin visa.
 
-Dòng đầu của Ô = chữ viết lên bảng ("chữ to | chữ nhỏ"). Các dòng sau = lời đọc.
+Dòng đầu của Ô = chữ viết lên bảng ("chữ to | chữ nhỏ"). Các dòng sau = chữ nhỏ, viết tay giống dòng đầu.
 Thêm @ten_hinh để tự chọn hình, @logo cho Ô kết (logo + lời kêu gọi).
 """
 import json, os, re, unicodedata
