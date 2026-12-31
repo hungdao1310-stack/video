@@ -358,7 +358,7 @@ def photo_items(path, k=0):
 
 
 def logo_items():
-    lg = Image.open(A + 'logo.png').convert('RGBA'); lg.thumbnail((520, 500))
+    lg = Image.open(A + 'logo-2.png').convert('RGBA'); lg.thumbnail((520, 500))
     a = np.asarray(lg).copy()
     cm = a[:, :, 3] > 30
     res = stroke.brush(a, cm)
