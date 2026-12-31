@@ -358,7 +358,7 @@ def photo_items(path, k=0):
 
 
 def logo_items():
-    lg = Image.open(A + 'logo-2.png').convert('RGBA'); lg.thumbnail((520, 500))
+    lg = Image.open(A + 'logo.png').convert('RGBA'); lg.thumbnail((520, 500))
     a = np.asarray(lg).copy()
     cm = a[:, :, 3] > 30
     res = stroke.brush(a, cm)
@@ -756,7 +756,7 @@ def top_band():
     al = np.ones(300, np.float32); al[230:] = np.linspace(1, 0, 70)
     band[:, :, 3] = (al[:, None] * 255).astype(np.uint8)
     im = Image.fromarray(band)
-    logo = Image.open(A + 'logo-2.png').convert('RGBA'); logo.thumbnail((240, 122))
+    logo = Image.open(A + 'logo.png').convert('RGBA'); logo.thumbnail((240, 122))
     im.alpha_composite(logo, (64, 140))
     d = ImageDraw.Draw(im); f = F(34, 'Bold'); t = BRAND_TAG; tw = d.textlength(t, font=f)
     d.rounded_rectangle((W - 170 - tw - 60, 164, W - 170, 226), radius=31, fill=BLUE)
@@ -977,7 +977,7 @@ def make_cover(b, title, outpath):
     al = np.zeros(H, np.float32); al[1440:1700] = np.linspace(0, 0.78, 260); al[1700:] = 0.78
     g[:, :, 3] = (al[:, None] * 255).astype(np.uint8)
     im.alpha_composite(Image.fromarray(g))
-    logo = Image.open(A + 'logo-2.png').convert('RGBA'); logo.thumbnail((170, 150))
+    logo = Image.open(A + 'logo.png').convert('RGBA'); logo.thumbnail((170, 150))
     im.alpha_composite(logo, (W - logo.width - 60, 1500))
     im.convert('RGB').save(outpath, quality=92)
     return outpath
