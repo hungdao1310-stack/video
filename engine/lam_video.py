@@ -977,7 +977,7 @@ def make_cover(b, title, outpath):
     al = np.zeros(H, np.float32); al[1440:1700] = np.linspace(0, 0.78, 260); al[1700:] = 0.78
     g[:, :, 3] = (al[:, None] * 255).astype(np.uint8)
     im.alpha_composite(Image.fromarray(g))
-    logo = Image.open(A + 'logo.png').convert('RGBA'); logo.thumbnail((170, 150))
+    logo = Image.open(A + 'logo-2.png').convert('RGBA'); logo.thumbnail((170, 150))
     im.alpha_composite(logo, (W - logo.width - 60, 1500))
     im.convert('RGB').save(outpath, quality=92)
     return outpath
