@@ -1,4 +1,4 @@
-/* MÁY DIỄN NGƯỜI QUE – Chuyện du học.
+/* MÁY DIỄN NGƯỜI QUE – Chuyện công sở.
    Một file dùng chung cho máy dựng video (GitHub) và xem trước trên trang web.
    KC.parse(chữ) -> kịch bản; KC.build(kịch bản, độ dài lời) -> dòng thời gian; KC.draw(g, dòng thời gian, giây). */
 (function () {
