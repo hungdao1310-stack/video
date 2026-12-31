@@ -756,7 +756,7 @@ def top_band():
     al = np.ones(300, np.float32); al[230:] = np.linspace(1, 0, 70)
     band[:, :, 3] = (al[:, None] * 255).astype(np.uint8)
     im = Image.fromarray(band)
-    logo = Image.open(A + 'logo.png').convert('RGBA'); logo.thumbnail((240, 122))
+    logo = Image.open(A + 'logo-2.png').convert('RGBA'); logo.thumbnail((240, 122))
     im.alpha_composite(logo, (64, 140))
     d = ImageDraw.Draw(im); f = F(34, 'Bold'); t = BRAND_TAG; tw = d.textlength(t, font=f)
     d.rounded_rectangle((W - 170 - tw - 60, 164, W - 170, 226), radius=31, fill=BLUE)
