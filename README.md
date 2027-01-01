@@ -53,18 +53,11 @@ Mất khoảng 30 phút. Không cần cài gì lên máy tính, mọi thao tác 
 1. Bấm **Fork** ở góc trên trang này, rồi **Create fork**.
 2. Mở kho vừa chép, vào tab **Actions**, bấm nút xanh đồng ý cho chạy.
 
-### Bước 2. Sửa hai chỗ đang ghi tài khoản cũ
+### Bước 2. Kiểm tra cấu hình kho và Cloudflare
 
-Mở từng tệp trên GitHub, bấm hình cây bút để sửa, xong bấm **Commit changes**.
+Kho này đã cấu hình sẵn để trang web gọi GitHub Actions trong `hungdao1310-stack/video`. Mã tài khoản (Account ID) nằm trong trang quản lý Cloudflare, mục **Workers & Pages**. Mở mục này ít nhất một lần để Cloudflare tạo cho bạn địa chỉ `workers.dev`. Trong `web/wrangler.toml` bạn cũng có thể đổi `name`, tên này sẽ thành địa chỉ trang web.
 
-| Tệp | Dòng cần sửa | Sửa thành |
-|---|---|---|
-| `web/wrangler.toml` | `REPO = "kenhgt247/video"` | `REPO = "tên-bạn/tên-kho"` |
-| `.github/workflows/deploy-web.yml` | `CLOUDFLARE_ACCOUNT_ID: ...` | Mã tài khoản Cloudflare của bạn |
-
-Mã tài khoản (Account ID) nằm trong trang quản lý Cloudflare, mục **Workers & Pages**. Mở mục này ít nhất một lần để Cloudflare tạo cho bạn địa chỉ `workers.dev`. Trong `web/wrangler.toml` bạn cũng có thể đổi `name`, tên này sẽ thành địa chỉ trang web.
-
-Lưu xong, tab Actions có thể báo đỏ ở **Dang trang web**. Không sao, vì chưa có chìa khóa. Làm tiếp hai bước dưới là hết.
+Sau khi bật Actions, tab Actions có thể báo đỏ ở **Dang trang web**. Không sao, vì chưa thêm chìa khóa. Làm tiếp hai bước dưới là hết.
 
 ### Bước 3. Lấy hai chìa khóa
 
@@ -81,6 +74,7 @@ Trong kho của bạn: **Settings** → **Secrets and variables** → **Actions*
 |---|---|---|
 | `GH_PAT` | Chìa khóa GitHub | Có |
 | `CF_API_TOKEN` | Chìa khóa Cloudflare | Có |
+| `CF_ACCOUNT_ID` | Mã tài khoản Cloudflare (Account ID) | Có |
 | `APP_PASSWORD` | Mật khẩu vào trang web, bạn tự đặt, nên dài và khó đoán | Có |
 | `CLAUDE_KEY` | Khóa Claude API, cho nút "Claude viết kịch bản" ở trang Vẽ tay. Tính tiền theo lượt | Không |
 | `SUPADATA_KEY` | Khóa [Supadata](https://supadata.ai), để lấy lời từ link video | Không |
